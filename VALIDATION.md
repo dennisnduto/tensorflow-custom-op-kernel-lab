@@ -1,0 +1,33 @@
+# Validation
+
+- Date: 2026-07-19 (Africa/Nairobi)
+- Host OS: Microsoft Windows NT 10.0.26100.0
+- Required validation OS: Linux/WSL2 unavailable; WSL default version is 2 but no user distribution is installed
+- Python: 3.12.13 (Codex bundled runtime; no project environment was created)
+- TensorFlow: unavailable on the host; TensorFlow 2.21 was not imported
+- Compiler: unavailable (`cl`, `clang`, and `gcc` were not found)
+- C++ ABI: not determined because TensorFlow discovery could not run
+- Build system: CMake/scikit-build-core source present; CMake and Ninja unavailable on the host
+- CPU model: unavailable to the restricted process
+- GPU model: unavailable; `nvidia-smi` was not found
+- CUDA version: unavailable
+- Exact diagnostic commands executed:
+  - `python --version`, `cmake --version`, `ninja --version`, `clang --version`, `gcc --version`, `cl`
+  - `python -c "import tensorflow as tf; ..."`
+  - `nvidia-smi`
+  - `wsl.exe --status` and `wsl.exe -l -v`
+  - `docker version`, `docker info`, and Docker Desktop diagnostics
+  - bundled Python `compileall`/AST parsing for `src`, `tests`, `examples`, and `cmake`
+  - `git diff --check`
+- Source checks: all 29 Python files parsed successfully; `pyproject.toml` parsed successfully; `git diff --check` passed
+- Native build: not run; no supported compiler/TensorFlow environment was available
+- Test count: not run (collection requires TensorFlow and the compiled shared library)
+- Shape tests: not run
+- Gradient maximum errors: not measured
+- SavedModel result: not run
+- Wheel result: not built or installed
+- CPU benchmark result: not run
+- GPU result: not run; source presence is not GPU validation
+- Sanitizer result: not run
+- Known warnings: Docker Desktop was started for validation, but its Linux engine repeatedly returned HTTP 500 and its initialization control API did not respond
+- Limitations of this validation: the repository is a source deliverable and archive, not a locally compiled or wheel-validated deliverable. The commands in the README and CI must pass on a Linux TensorFlow 2.21 environment before release claims are made.

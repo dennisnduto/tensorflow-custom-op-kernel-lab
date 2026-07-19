@@ -1,0 +1,7 @@
+FROM tensorflow/tensorflow:2.21.0-gpu
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git ninja-build && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+COPY . .
+ENV TF_CUSTOM_OP_ENABLE_CUDA=ON
+RUN python -m pip install --no-cache-dir -e '.[dev]'
+CMD ["pytest", "-q", "-m", "gpu"]
