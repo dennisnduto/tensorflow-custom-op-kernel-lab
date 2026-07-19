@@ -1,0 +1,15 @@
+name: GPU self-hosted validation
+on: {workflow_dispatch: {}}
+jobs:
+  gpu:
+    runs-on: [self-hosted, linux, x64, gpu, nvidia]
+    steps:
+      - uses: actions/checkout@v4
+      - run: nvidia-smi
+      - run: python -c 'import tensorflow as tf; print(tf.__version__, tf.sysconfig.get_build_info())'
+      - run: TF_CUSTOM_OP_ENABLE_CUDA=ON python -m pip install -v '.[dev]'
+      - run: pytest -q -m gpu
+      - run: tf-custom-op-lab demo --batch 4 --sequence 16 --hidden 127 --device GPU
+      - run: tf-custom-op-lab benchmark --batch 4 --sequence 16 --hidden 127 --iterations 50 --device GPU --output artifacts/gpu_benchmark
+      - uses: actions/upload-artifact@v4
+        with: {name: gpu-validation, path: artifacts/}

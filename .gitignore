@@ -1,0 +1,12 @@
+.venv/
+.wheel-venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+artifacts/benchmark/
+artifacts/saved_model/
+tensorflow-custom-op-kernel-lab.zip

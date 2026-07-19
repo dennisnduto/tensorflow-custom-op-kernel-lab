@@ -1,0 +1,49 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "cmake>=3.26", "ninja>=1.11", "tensorflow>=2.21,<2.22"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "tf-fused-rmsnorm"
+version = "0.1.0"
+description = "Production-oriented TensorFlow fused masked RMSNorm custom CPU/CUDA operation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "tensorflow-custom-op-kernel-lab contributors"}]
+dependencies = ["tensorflow>=2.21,<2.22", "numpy>=1.26"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: C++",
+  "Operating System :: POSIX :: Linux",
+]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pytest>=8", "pytest-timeout>=2", "ruff>=0.9"]
+
+[project.scripts]
+tf-custom-op-lab = "tf_fused_rmsnorm.cli:main"
+
+[tool.scikit-build]
+cmake.version = ">=3.26"
+ninja.version = ">=1.11"
+wheel.packages = ["src/tf_fused_rmsnorm"]
+build-dir = "build/{wheel_tag}"
+sdist.include = ["cpp/**", "cmake/**", "tests/**", "docs/**", "examples/**", "CMakeLists.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "unit: fast isolated tests",
+  "integration: multi-component tests",
+  "build: packaging/build tests",
+  "slow: long-running tests",
+  "gpu: requires a CUDA-enabled build and compatible NVIDIA GPU",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E701", "E702"]
+"examples/*.py" = ["E701", "E702"]
